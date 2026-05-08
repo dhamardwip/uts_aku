@@ -1,21 +1,22 @@
 // File: lib/meeting_list.dart
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'detail_page.dart'; // <--- 1. IMPORT FILE BARU INI
+import 'detail_page.dart';
 
 class MeetingList extends StatelessWidget {
   const MeetingList({super.key});
 
   @override
   Widget build(BuildContext context) {
+    // Warna-warna cerah untuk setiap kartu
     final List<Color> colors = [
-      Colors.blueAccent,
-      Colors.orangeAccent,
-      Colors.greenAccent,
-      Colors.pinkAccent,
-      Colors.tealAccent,
-      Colors.indigoAccent,
-      Colors.redAccent,
+      Colors.blueAccent,    // P1
+      Colors.orangeAccent,  // P2
+      Colors.greenAccent,   // P3
+      Colors.pinkAccent,    // P4
+      Colors.tealAccent,    // P5
+      Colors.indigoAccent,  // P6
+      Colors.redAccent,     // P7
     ];
 
     return Padding(
@@ -33,7 +34,7 @@ class MeetingList extends StatelessWidget {
           ),
           const SizedBox(height: 5),
           Text(
-            "Semester Ganjil 2024",
+            "Semester Ganjil 2024 - Mobile Programming",
             style: GoogleFonts.poppins(
               fontSize: 14,
               color: Colors.grey,
@@ -42,9 +43,9 @@ class MeetingList extends StatelessWidget {
           const SizedBox(height: 20),
           Expanded(
             child: ListView.builder(
-              itemCount: 7,
+              itemCount: 7, // Hanya 7 pertemuan sebelum UTS
               itemBuilder: (context, index) {
-                return _buildMeetingCard(index, colors, context); // <--- 2. Kirim context
+                return _buildMeetingCard(index, colors, context);
               },
             ),
           ),
@@ -53,8 +54,18 @@ class MeetingList extends StatelessWidget {
     );
   }
 
-  // Tambahkan parameter 'context' di sini
   Widget _buildMeetingCard(int index, List<Color> colors, BuildContext context) {
+    // Data Judul Topik Sesuai RPS
+    final List<String> topics = [
+      "Pengantar Android & Setup",
+      "Membangun UI Dasar",
+      "Activity, Intent & Navigasi",
+      "Feedback: Toast & Dialog",
+      "Menampilkan Data (ListView)",
+      "Input Pilihan Ganda (CheckBox)",
+      "Input Pilihan Tunggal (Radio)",
+    ];
+
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
@@ -73,7 +84,6 @@ class MeetingList extends StatelessWidget {
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
           onTap: () {
-            // <--- 3. LOGIKA NAVIGASI DI SINI
             Navigator.push(
               context,
               MaterialPageRoute(
@@ -108,17 +118,18 @@ class MeetingList extends StatelessWidget {
                       Text(
                         "Pertemuan Ke-${index + 1}",
                         style: GoogleFonts.poppins(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black87,
+                          fontSize: 12,
+                          color: Colors.grey.shade600,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        "Topik: Pengenalan Flutter & Dart Dasar",
+                        topics[index],
                         style: GoogleFonts.poppins(
-                          fontSize: 12,
-                          color: Colors.grey,
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black87,
                         ),
                       ),
                     ],
